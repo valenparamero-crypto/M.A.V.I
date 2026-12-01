@@ -5,22 +5,24 @@
 
 *Vehículo Guiado Automáticamente (AGV) con plataforma holonómica y visión artificial*
 
-![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi-5-C51A4A?logo=raspberrypi&logoColor=white)
-![ESP32-S3](https://img.shields.io/badge/ESP32--S3-E7352C?logo=espressif&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
-![Fusion 360](https://img.shields.io/badge/Fusion%20360-FF6A00?logo=autodesk&logoColor=white)
-![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green)
+![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi%205-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white)
+![ESP32-S3](https://img.shields.io/badge/ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![Fusion 360](https://img.shields.io/badge/Fusion%20360-FF6A00?style=for-the-badge&logo=autodesk&logoColor=white)
+![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-2EA44F?style=for-the-badge)
 
 **Universidad Tecnológica de Pereira** · Facultad de Tecnología
 Ingeniería Mecatrónica · Semestre Integrador 2026-2 · **Grupo 2**
 
+`Carga de hasta 1 kg` `Seguimiento de carril` `14 AprilTags` `PCB propia` `20 piezas impresas en 3D` `Interfaz web`
+
 [Introducción](#-introducción) ·
-[Objetivo](#-objetivo-general) ·
-[Áreas](#-áreas-de-desarrollo) ·
-[Materiales](#-materiales-y-tecnologías) ·
-[Estado](#-estado-actual) ·
+[Arquitectura](#-arquitectura) ·
+[Repositorio](#-estructura-del-repositorio) ·
+[Tecnologías](#%EF%B8%8F-materiales-y-tecnologías) ·
+[Estado](#-estado-del-proyecto) ·
 [Equipo](#-equipo)
 
 </div>
@@ -29,27 +31,17 @@ Ingeniería Mecatrónica · Semestre Integrador 2026-2 · **Grupo 2**
 
 ## 📌 Introducción
 
-**M.A.V.I.** es un AGV diseñado para el transporte interno de cargas de hasta **1 kg** entre estaciones de carga y descarga, sobre una pista compartida con otros equipos. El vehículo sigue la pista con una cámara, reconoce cada estación mediante **AprilTags**, detecta si lleva carga, identifica obstáculos y se comunica con las estaciones por infrarrojo. Además, cuenta con una interfaz de usuario para supervisar el vehículo, asignar misiones y detenerlo a distancia.
+**M.A.V.I.** es un vehículo guiado automáticamente diseñado para el transporte interno de cargas de hasta **1 kg** entre estaciones de carga y descarga, sobre una pista compartida. El vehículo sigue el carril delimitado por una línea azul y una roja, reconoce cada estación y cada cruce mediante **AprilTags**, y ajusta continuamente su trayectoria con un controlador PID. Una **interfaz web** permite supervisar el vehículo en tiempo real, controlarlo de forma manual o autónoma y calibrar sus parámetros desde cualquier navegador.
 
-El proyecto se construye sobre cuatro áreas:
+El proyecto integra cuatro áreas de la ingeniería mecatrónica:
 
-| | Área | En pocas palabras |
-| :---: | :--- | :--- |
-| 🔧 | **Diseño mecánico** | Chasis impreso en PLA, inspirado en robots logísticos tipo Amazon Kiva, con 2 ruedas Mecanum de tracción diferencial y 4 ruedas locas de apoyo. |
-| ⚡ | **Electrónica y potencia** | Batería LiPo de 7.4 V, regulación a 5.1 V con un XL4016 y una PCB propia que integra potencia, driver de motores y sensores. |
-| 🎛️ | **Control y movimiento** | Una ESP32-S3 controla los motores con encoders y lee los sensores: IMU, distancia láser, báscula, infrarrojo y paro de emergencia. |
-| 👁️ | **Visión por computador** | Una Raspberry Pi 5 con cámara gran angular de 162° detecta la pista, los AprilTags y los obstáculos, y envía las órdenes a la ESP32-S3 por I²C. |
+🔧 **Diseño mecánico** — Estructura de 20 piezas modeladas en Fusion 360 e impresas en PLA y resina, con dos ruedas Mecanum de tracción diferencial y cuatro ruedas locas de apoyo.
 
-<div align="center">
+⚡ **Electrónica y potencia** — PCB propia de dos capas, fabricada en JLCPCB, que integra la distribución de potencia desde una batería LiPo de 7.4 V, el driver de motores y la conexión de todos los sensores.
 
-```text
- Cámara IMX219 ──► Raspberry Pi 5 ──I²C──► ESP32-S3 ──► TB6612FNG ──► Motores JGY-370
-  (visión)         (decisiones)           (control)      (driver)       (con encoder)
-                                             ▲
-               BMI270 · VL53L1X · HX711 · Infrarrojo · Paro de emergencia
-```
+🎛️ **Control y movimiento** — Firmware en la ESP32-S3 que controla los motores, mide su velocidad con encoders y vigila la comunicación con la unidad central.
 
-</div>
+👁️ **Visión por computador** — Programa en la Raspberry Pi 5 que procesa la imagen de una cámara gran angular de 162° para seguir el carril, reconocer los AprilTags y tomar las decisiones de navegación.
 
 ---
 
@@ -59,77 +51,88 @@ Desarrollar un vehículo guiado automáticamente (AGV) que integre una plataform
 
 ---
 
-## 📂 Áreas de desarrollo
+## 🧠 Arquitectura
 
-Cada área tiene su propia carpeta con un README que explica su contenido en detalle.
+```mermaid
+flowchart LR
+    CAM[📷 Cámara IMX219] -->|CSI| RPI[🍓 Raspberry Pi 5<br/>Visión y decisiones]
+    RPI <-->|I²C| ESP[🧠 ESP32-S3<br/>Control de bajo nivel]
+    ESP -->|PWM| DRV[⚙️ Driver TB6612FNG]
+    DRV --> MOT[🔄 Motores JGY-370]
+    MOT -->|Encoders| ESP
+    RPI <-->|Wi-Fi| WEB[🖥️ Interfaz web]
+    BAT[🔋 Batería LiPo 7.4 V] --> PCB[🟩 PCB M.A.V.I.]
+    PCB --> RPI
+    PCB --> ESP
+    PCB --> DRV
+```
 
-| Carpeta | Qué contiene |
-| :--- | :--- |
-| 📄 [**documentación**](documentación/) | Acta de constitución, propuesta formal, cronograma (Gantt), ruta crítica (CPM) y bitácoras de planeación y ejecución. |
-| ⚡ [**diseño electrónico**](diseño%20electrónico/) | Diagrama de bloques, esquema electrónico, diseño de la PCB y evidencias de pruebas. |
-| 🔧 [**diseño mecánico**](diseño%20mecánico/) | Modelos CAD del chasis (versión inicial y modelo integral), listado de materiales y evidencias de fabricación. |
-| 💻 [**src**](src/) | Código fuente: firmware de la ESP32-S3 (C++), programas de la Raspberry Pi 5 (Python) y el protocolo I²C compartido. |
+El sistema distribuye el trabajo en dos niveles. La **Raspberry Pi 5** analiza la imagen, decide cómo debe moverse el vehículo y envía las órdenes de velocidad. La **ESP32-S3** ejecuta esas órdenes sobre los motores y devuelve la velocidad medida. Ambas tarjetas se comunican por I²C mediante un protocolo propio con verificación de mensajes.
 
 ---
 
-## 🧰 Materiales y tecnologías
+## 📂 Estructura del repositorio
+
+📄 **[documentación](documentación/)** — Acta de constitución, propuesta formal, diagrama de Gantt, ruta crítica (CPM) y bitácoras de planeación y ejecución.
+
+⚡ **[diseño electrónico](diseño%20electrónico/)** — Diagramas y tabla de conexiones, esquemático, diseño de la PCB, archivos de fabricación y evidencias.
+
+🔧 **[diseño mecánico](diseño%20mecánico/)** — Ensamble del vehículo, planos, modelos en Fusion 360 y STEP, y archivos de impresión 3D.
+
+💻 **[src](src/)** — Código de la Raspberry Pi 5 y de la ESP32-S3, junto con el mapa de registros de la comunicación I²C.
+
+---
+
+## 🛠️ Materiales y tecnologías
 
 <details>
-<summary><b>⚡ Materiales electrónicos</b> (clic para ver)</summary>
+<summary><b>⚡ Componentes electrónicos</b></summary>
 <br>
 
-| Componente | Descripción | Función |
-| :--- | :--- | :--- |
-| Raspberry Pi 5 (8 GB) | Computador de placa única | Visión artificial y toma de decisiones |
-| Cámara IMX219-160 | 8 MP, 162° de campo de visión, conexión CSI | Captura de la pista, AprilTags y obstáculos |
-| ESP32-S3 N16R8 | Microcontrolador de doble núcleo | Control de motores y lectura de sensores |
-| TB6612FNG | Driver de motores (puente H doble) | Controla velocidad y sentido de giro |
-| Motorreductor JGY-370 (x2) | 6 V, 100 RPM, con encoder | Tracción y medición del giro de las ruedas |
-| Batería LiPo 7.4 V 5000 mAh | Batería de litio-polímero 2S | Alimentación de todo el sistema |
-| XL4016 | Convertidor DC-DC reductor | Baja de 7.4 V a 5.1 V para la electrónica |
-| BMI270 | Unidad de medición inercial (SPI) | Mide giros y aceleraciones |
-| VL53L1X (módulo TOF400C) | Sensor láser de distancia (hasta 4 m) | Mide la distancia a obstáculos |
-| Celda de carga 3 kg + HX711 | Sensor de peso y conversor A/D | Detecta si hay carga sobre el vehículo |
-| Par infrarrojo | Emisor y receptor IR | Comunicación con las estaciones |
-| Pulsador de emergencia | Pulsador normalmente abierto | Detiene los motores ante un riesgo |
-| Ventilador 5 V | Ventilador pequeño | Enfría el regulador |
-| PCB M.A.V.I. | Placa de circuito impreso propia | Integra potencia y conexiones de señal |
+- **Raspberry Pi 5** `8 GB` — Visión artificial y toma de decisiones.
+- **ESP32-S3** `N16R8` — Control de motores y lectura de sensores.
+- **Cámara IMX219-160** `8 MP · 162°` — Captura de la pista y los AprilTags.
+- **Driver TB6612FNG** `Puente H doble` — Control de los motores.
+- **Motorreductores JGY-370** `6 V · 100 RPM · x2` — Tracción, con encoder integrado.
+- **Batería LiPo** `7.4 V · 5000 mAh` — Alimentación del sistema.
+- **Regulador XL4016** `7.4 V → 5.1 V` — Alimentación de la electrónica de control.
+- **Giroscopio BMI270** `SPI` — Medición de giros y aceleraciones.
+- **Sensor láser VL53L1X** `Hasta 4 m` — Medición de distancia a obstáculos.
+- **Celda de carga + HX711** `3 kg` — Detección de la carga.
+- **Par infrarrojo** `Emisor + receptor` — Comunicación con las estaciones.
+- **Final de carrera** `Parachoques` — Paro ante impactos.
+- **Interruptor de llave** `ON / OFF` — Encendido general del sistema.
+
+El detalle completo se encuentra en [diseño electrónico](diseño%20electrónico/).
 
 </details>
 
 <details>
-<summary><b>🔧 Materiales mecánicos</b> (clic para ver)</summary>
+<summary><b>🔧 Fabricación mecánica</b></summary>
 <br>
 
-| Componente | Material | Método de fabricación | Observaciones |
-| :--- | :--- | :--- | :--- |
-| Chasis final | PLA | Impresión 3D (filamento) | Modelo integral diseñado en Fusion 360 |
-| Chasis de pruebas | MDF | Corte láser | Validación de medidas y montaje |
-| Soportes de motores | PLA / resina | Impresión 3D | Fijan los motores al chasis |
-| Acoples de rueda | Resina | Impresión 3D | Unen el eje del motor con la rueda Mecanum |
-| Soportes de ruedas locas | PLA | Impresión 3D | Cuatro puntos de apoyo |
-| Ruedas Mecanum 60 mm (x2) | Comercial | Compradas | Rodillos a 45° |
-| Ruedas locas (x4) | Comercial | Compradas | Estabilidad del vehículo |
+- **Piezas estructurales** `PLA` — Impresión 3D por filamento.
+- **Piezas de precisión** `Resina` — Impresión 3D en resina.
+- **Ruedas Mecanum** `60 mm · x2` — Rodillos a 45°.
+- **Ruedas locas de balín** `x4` — Apoyo y estabilidad.
+
+El detalle de cada pieza se encuentra en [diseño mecánico](diseño%20mecánico/).
 
 </details>
 
 <details>
-<summary><b>🛠️ Herramientas utilizadas</b> (clic para ver)</summary>
+<summary><b>💻 Herramientas</b></summary>
 <br>
 
-| Herramienta | Tipo | Función principal |
-| :--- | :--- | :--- |
-| Autodesk Fusion 360 | Software CAD / diseño electrónico | Diseño del chasis, piezas y PCB |
-| Arduino IDE | Entorno de programación | Firmware de la ESP32-S3 en C++ |
-| Python | Lenguaje de programación | Software de la Raspberry Pi 5 |
-| OpenCV | Librería de visión artificial | Detección de pista, AprilTags y obstáculos |
-| Visual Studio Code | Editor de código | Desarrollo y conexión remota a la Raspberry Pi 5 |
-| Git y GitHub | Control de versiones | Trabajo colaborativo y trazabilidad |
-| Impresora 3D | Máquina de fabricación | Chasis y piezas en PLA y resina |
-| Cortadora láser | Máquina de fabricación | Piezas de prueba en MDF |
-| Microsoft Word | Procesador de texto | Informe, artículo y manual de usuario |
-| Microsoft PowerPoint | Presentaciones | Exposiciones del proyecto |
-| Microsoft Excel | Hoja de cálculo | Cronograma (Gantt) |
+- **Autodesk Fusion 360** — Diseño mecánico y diseño de la PCB.
+- **JLCPCB** — Fabricación de la PCB.
+- **Python · OpenCV · Flask** — Visión artificial e interfaz web.
+- **C++ · Arduino IDE** — Firmware de la ESP32-S3.
+- **Visual Studio Code** — Desarrollo y conexión remota a la Raspberry Pi 5.
+- **Git · GitHub** — Control de versiones y trabajo colaborativo.
+- **Impresoras 3D** `FDM y resina` — Fabricación de piezas.
+- **Cortadora láser** — Prototipos en MDF.
+- **Microsoft Word · PowerPoint · Excel** — Documentación, presentaciones y cronograma.
 
 </details>
 
@@ -137,55 +140,52 @@ Cada área tiene su propia carpeta con un README que explica su contenido en det
 
 ## 📚 Asignaturas relacionadas
 
-| Asignatura | Aporte al proyecto |
-| :--- | :--- |
-| Programación | Firmware en C++ y software en Python |
-| Electrónica analógica y digital | Sensores, lógica de 3.3 V y buses I²C y SPI |
-| Electrónica de potencia | Regulación de voltaje y control de motores |
-| Inteligencia artificial | Visión por computador para navegación y detección |
-| Automatización industrial | Concepto de AGV para logística interna |
-| Dibujo técnico | Modelado CAD y planos del chasis |
+- **Programación** — Firmware en C++ y software en Python.
+- **Electrónica analógica y digital** — Sensores, lógica de 3.3 V y buses I²C y SPI.
+- **Electrónica de potencia** — Regulación de voltaje y control de motores.
+- **Inteligencia artificial** — Visión por computador para la navegación.
+- **Automatización industrial** — Concepto de AGV para logística interna.
+- **Dibujo técnico** — Modelado CAD y planos de las piezas.
 
 ---
 
 ## 🌱 Beneficios esperados
 
-- Mostrar a escala cómo funciona el transporte interno automatizado en manufactura y logística.
+- Demostrar a escala el funcionamiento del transporte interno automatizado en manufactura y logística.
 - Integrar en un solo prototipo mecánica, electrónica, control, programación y visión artificial.
-- Dejar una arquitectura modular (Raspberry Pi 5 + ESP32-S3 por I²C) que otros equipos puedan reutilizar.
-- Documentar todo el proceso para que el proyecto pueda replicarse.
+- Ofrecer una arquitectura modular, basada en Raspberry Pi 5 y ESP32-S3, que pueda reutilizarse o ampliarse.
+- Documentar todo el proceso para que el vehículo pueda replicarse a partir de este repositorio.
 
 ---
 
-## 📊 Estado actual
+## 📊 Estado del proyecto
 
-| Módulo | Estado | Detalle |
-| :--- | :---: | :--- |
-| 🔧 Mecánico | 🟢 Finalizado | Chasis final impreso en PLA y ensamblado con ruedas Mecanum y ruedas locas. |
-| ⚡ Electrónico | 🟢 Finalizado | PCB fabricada, soldada y probada en el robot. |
-| 🎛️ Control y software | 🟡 En proceso | Las funciones ya se habían probado por separado. Al pasar a la PCB, la comunicación I²C falló; ya se recuperó y se está retomando la integración de todas las funciones y la interfaz de usuario. |
-| 📄 Documentación | 🟡 En proceso | Acta, propuesta, Gantt, CPM y bitácoras completas; artículo y manual de usuario en desarrollo. |
+🔧 **Diseño mecánico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)
+20 piezas diseñadas, documentadas en planos e impresas; ensamble completo del vehículo.
 
-<sub>🟢 Finalizado · 🟡 En proceso · 🔴 Pendiente</sub>
+⚡ **Diseño electrónico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)
+PCB diseñada, fabricada en JLCPCB, soldada y probada en el vehículo.
+
+💻 **Control y software** ![En desarrollo](https://img.shields.io/badge/-En%20desarrollo-F2A900?style=flat-square)
+Seguimiento del carril, controlador PID, reconocimiento de AprilTags, interfaz web y comunicación I²C en funcionamiento; integración de sensores al firmware en curso.
+
+📄 **Documentación** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)
+Acta de constitución, propuesta formal, cronograma, ruta crítica y bitácoras del proyecto.
 
 ---
 
 ## 👥 Equipo
 
-| Integrante | Área |
-| :--- | :--- |
-| **Juan Miguel Noreña** | Líder técnico · Electrónica |
-| **Sara Edith Perilla** | Diseño mecánico |
-| **Edwar Alfonso León** | Programación |
-| **Laura Valentina Paramero** | Documentación |
+- **Juan Miguel Noreña** — Líder técnico · Electrónica
+- **Sara Edith Perilla** — Diseño mecánico
+- **Edwar Alfonso León** — Programación
+- **Laura Valentina Paramero** — Documentación
 
-### Docentes
+### 🎓 Docentes
 
-| Docente | Asignatura |
-| :--- | :--- |
-| Edward Andrés González Ríos | Proyecto Integrador II |
-| Carlos Andrés Rodríguez Pérez | Proyecto Integrador I |
-| Angie Tatiana Rengifo Oviedo | Formación Integral |
+- **Edward Andrés González Ríos** — Proyecto Integrador II
+- **Carlos Andrés Rodríguez Pérez** — Proyecto Integrador I
+- **Angie Tatiana Rengifo Oviedo** — Formación Integral
 
 ---
 
@@ -194,5 +194,6 @@ Cada área tiene su propia carpeta con un README que explica su contenido en det
 Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [`LICENSE`](LICENSE) para más información.
 
 <div align="center">
+<br>
 <sub>Universidad Tecnológica de Pereira · Ingeniería Mecatrónica · 2026</sub>
 </div>

@@ -10,7 +10,7 @@
 
 Diseño mecánico de M.A.V.I., modelado en Autodesk Fusion 360 y fabricado mediante impresión 3D. Comprende el ensamble completo del vehículo y sus 20 piezas, cada una disponible en plano, modelo editable, modelo de intercambio CAD y archivo de impresión.
 
-`20 piezas` `Impresión 3D` `PLA` `2 ruedas Mecanum` `4 ruedas locas`
+`20 piezas` `Impresión 3D` `PLA y resina` `2 ruedas Mecanum` `4 ruedas locas`
 
 </div>
 
@@ -25,7 +25,7 @@ Cada pieza conserva el mismo número y nombre en todas las carpetas; solo cambia
 - `09` **Base segundo piso** — Nivel superior que distribuye los componentes en dos alturas.
 - `12` **Carcasa** — Cubierta exterior del vehículo.
 - `15` **Bisagra de la carcasa** — Permite abrir la carcasa para acceder al interior.
-- `20` **Unión de la bisagra de la carcasa** — Fija la bisagra a la estructura.
+- `20` **Unión de la bisagra de la carcasa** — Tapa que se ajusta sobre la bisagra y permite abrir la carcasa como una caja.
 
 #### ⚙️ Locomoción
 - `02` **Acople de ruedas Mecanum** — Une el eje del motorreductor con la rueda.
@@ -49,8 +49,8 @@ Cada pieza conserva el mismo número y nombre en todas las carpetas; solo cambia
 #### 🛡️ Sensores y seguridad
 - `16` **Soporte vertical del sensor láser** — Sujeta el sensor VL53L1X.
 - `17` **Soporte horizontal del sensor láser** — Orienta el sensor hacia el frente del vehículo.
-- `18` **Unión del parachoques 1** — Primera pieza de unión del parachoques.
-- `19` **Unión del parachoques 2** — Segunda pieza de unión del parachoques.
+- `18` **Parachoques · parte 1** — Primera de las dos piezas que conforman el parachoques frontal.
+- `19` **Parachoques · parte 2** — Segunda pieza del parachoques, que se une a la parte 1.
 
 ---
 
