@@ -1,44 +1,73 @@
-# 🔧 Diseño Mecánico — M.A.V.I.
+<div align="center">
 
-*Módulo Autónomo de Visión Inteligente*
+# 🔧 Diseño mecánico
 
-Esta carpeta contiene la documentación del diseño estructural, el modelado CAD tridimensional optimizado, los registros de prototipado rápido y los archivos estandarizados para la fabricación del chasis y los acoples de M.A.V.I.
+![Fusion 360](https://img.shields.io/badge/Fusion%20360-FF6A00?style=for-the-badge&logo=autodesk&logoColor=white)
+![STEP](https://img.shields.io/badge/STEP-6E7781?style=for-the-badge)
+![STL](https://img.shields.io/badge/STL-8250DF?style=for-the-badge)
+![PDF](https://img.shields.io/badge/PDF-EC1C24?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
+![Estado](https://img.shields.io/badge/Estado-Finalizado-2EA44F?style=for-the-badge)
 
----
+Diseño mecánico de M.A.V.I., modelado en Autodesk Fusion 360 y fabricado mediante impresión 3D. Comprende el ensamble completo del vehículo y sus 20 piezas, cada una disponible en plano, modelo editable, modelo de intercambio CAD y archivo de impresión.
 
-## 📁 Estructura del Área
+`20 piezas` `Impresión 3D` `PLA` `2 ruedas Mecanum` `4 ruedas locas`
 
-```text
-diseño mecánico/
-├── CAD/                                  # Modelos tridimensionales y versiones de diseño
-│   ├── v1_inicial/                       # Historial de versiones preliminares
-│   │   └── chasis_mavi.stp
-│   └── chasis_mavi_modelo_integral_v2.step # Modelo CAD consolidado actual
-├── Evidencias/                           # Renders 3D, galería visual y registros de manufactura
-│   ├── README.md
-│   ├── chasis_mdf_pruebas_fisicas.png
-│   ├── proceso_impresion_3d.png
-│   ├── soporte_motores.png
-│   ├── soportes_rueda_loca_impresos.png
-│   ├── vista_isometrica_inferior.png
-│   ├── vista_isometrica_superior.png
-│   └── DISEÑO CONCEPTUAL CAD CON LISTADO DE MATERIALES.pdf
-└── README.md                             # Documentación principal del área
-```
+</div>
 
 ---
 
-## ⚙️ Características Mecánicas y de Manufactura
+### 🧩 Piezas
 
-* **Optimización de Chasis:** Reubicación espacial de la batería y rediseño de la distribución interna para mejorar el centro de masa y la estabilidad del robot.
-* **Fabricación Aditiva (SLA/FDM):** Impresión 3D en resina y polímeros para soportes personalizados de motorreductores y ruedas locas de balín.
-* **Prototipado Físico:** Mecanizado de chasis en MDF para pruebas piloto de validación geométrica, tolerancias y ensamble mecánico preliminar.
-* **Sistemas de Tracción:** Acoples adaptados para la integración de ruedas Mecanum orientadas a locomoción omnidireccional.
+Cada pieza conserva el mismo número y nombre en todas las carpetas; solo cambia el formato del archivo.
+
+#### 🧱 Estructura
+- `01` **Chasis** — Base principal sobre la que se montan todos los componentes.
+- `09` **Base segundo piso** — Nivel superior que distribuye los componentes en dos alturas.
+- `12` **Carcasa** — Cubierta exterior del vehículo.
+- `15` **Bisagra de la carcasa** — Permite abrir la carcasa para acceder al interior.
+- `20` **Unión de la bisagra de la carcasa** — Fija la bisagra a la estructura.
+
+#### ⚙️ Locomoción
+- `02` **Acople de ruedas Mecanum** — Une el eje del motorreductor con la rueda.
+- `03` **Soportes del motorreductor** — Fijan los motores JGY-370 al chasis.
+- `10` **Rueda loca de balín** — Punto de apoyo libre del vehículo.
+- `11` **Soporte de la rueda loca** — Fija las ruedas locas al chasis.
+
+#### 📷 Visión
+- `04` **Soporte vertical de la cámara** — Eleva la cámara para ampliar su campo de visión.
+- `05` **Placa de la cámara IMX219** — Sujeta el módulo de la cámara.
+- `06` **Brazo de la cámara IMX219** — Orienta la cámara hacia la pista.
+
+#### 🔋 Energía
+- `07` **Caja de la batería LiPo 2S** — Aloja y protege la batería.
+- `08` **Bandeja de la batería LiPo 2S** — Soporta la batería dentro del vehículo.
+
+#### ⚖️ Carga
+- `13` **Soporte de la celda de carga** — Fija la celda de carga a la estructura.
+- `14` **Soporte de carga** — Plataforma sobre la que se ubica la carga transportada.
+
+#### 🛡️ Sensores y seguridad
+- `16` **Soporte vertical del sensor láser** — Sujeta el sensor VL53L1X.
+- `17` **Soporte horizontal del sensor láser** — Orienta el sensor hacia el frente del vehículo.
+- `18` **Unión del parachoques 1** — Primera pieza de unión del parachoques.
+- `19` **Unión del parachoques 2** — Segunda pieza de unión del parachoques.
 
 ---
 
-## 👤 Responsables
+### 📂 Contenido de la carpeta
 
-**Sara Edith Perilla** — Rol: Mecánica  
+🤖 **[01_Ensamble](01_Ensamble/)** — Ensamble completo del vehículo con todas sus piezas.
 
-Formación Integral · Proyecto Integrador I · Proyecto Integrador II · Ingeniería Mecatrónica · Universidad Tecnológica de Pereira · 2026-2
+📐 **[02_Planos](02_Planos/)** — Planos de cada pieza con sus dimensiones, en PDF.
+
+🟧 **[03_Modelos_Fusion](03_Modelos_Fusion/)** — Modelos editables en Autodesk Fusion 360.
+
+🔷 **[04_Modelos_STEP](04_Modelos_STEP/)** — Modelos en formato estándar de intercambio CAD.
+
+🖨️ **[05_Impresion_3D](05_Impresion_3D/)** — Archivos listos para imprimir.
+
+---
+
+<div align="center">
+<sub><a href="../README.md">⬅️ Volver al inicio</a></sub>
+</div>
