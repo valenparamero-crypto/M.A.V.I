@@ -6,12 +6,13 @@
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi%205-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white)
+![Versión](https://img.shields.io/badge/Versi%C3%B3n-V25-2EA44F?style=for-the-badge)
 
-Software de alto nivel de M.A.V.I. Procesa en tiempo real la imagen de la cámara para seguir el carril y reconocer las estaciones mediante AprilTags, calcula la velocidad de cada rueda con un controlador PID y envía las órdenes a la ESP32-S3 por I²C. Incluye una interfaz web para supervisar, controlar y calibrar el vehículo desde cualquier navegador.
+Software de alto nivel de M.A.V.I. Procesa en tiempo real la imagen de la cámara para seguir el carril, interpretar las órdenes de los AprilTags y resolver los cruces; detiene el vehículo ante obstáculos con la cámara y el sensor láser; coordina con la ESP32-S3 la comunicación infrarroja con las estaciones, y ofrece una interfaz web para supervisar, controlar y calibrar el vehículo desde cualquier navegador.
 
-<img src="interfaz_web.png" width="80%">
+<img src="../../Evidencias/Foto_11_Interfaz_Web.jpeg" width="70%">
 
-<sub>Interfaz web de control y calibración</sub>
+<sub>Interfaz web durante un recorrido hacia la estación de carga 1</sub>
 
 </div>
 
@@ -19,21 +20,22 @@ Software de alto nivel de M.A.V.I. Procesa en tiempo real la imagen de la cámar
 
 ### 🔄 Funcionamiento
 
+En cada imagen, una máquina de estados decide qué hacer siguiendo un orden de prioridad:
+
 ```mermaid
 flowchart TD
-    CAM[📷 Captura de imagen · 640 × 360] --> TAG[🏷️ Detección de AprilTags]
-    TAG --> CAR[🛣️ Detección del carril]
-    CAR --> MODO{¿Modo autónomo?}
-    MODO -->|No| MAN[🎮 Control manual desde la web]
-    MODO -->|Sí| DEC{¿Qué ve?}
-    DEC -->|Tag de estación| PAU[⏸️ Pausa en la estación]
-    DEC -->|Tag 6| CRU[↩️ Giro a la izquierda en el cruce]
-    DEC -->|Carril| PID[🎯 Controlador PID]
-    MAN --> I2C[📤 Velocidades a la ESP32-S3]
-    PAU --> I2C
-    CRU --> I2C
-    PID --> I2C
-    I2C --> WEB[🖥️ Video y datos en la interfaz web]
+    CAM[📷 Captura de imagen · 640 × 360] --> VIS[👁️ Visión: AprilTags, carril y obstáculos]
+    VIS --> P1{¿Conexión web activa?}
+    P1 -->|No| F1[🛑 Frenar]
+    P1 -->|Sí| P2{¿Detenido en una estación?}
+    P2 -->|Sí| F2[📡 Comunicación IR con la estación]
+    P2 -->|No| P3{¿Modo manual?}
+    P3 -->|Sí| F3[🎮 Movimiento desde la web]
+    P3 -->|No| P4{¿Obstáculo por cámara o láser?}
+    P4 -->|Sí| F4[🛑 Frenar]
+    P4 -->|No| P5{¿Cruce en curso?}
+    P5 -->|Sí| F5[↩️ Maniobra de cruce]
+    P5 -->|No| F6[🎯 Seguir el carril con el PID]
 ```
 
 ---
@@ -41,45 +43,66 @@ flowchart TD
 ### ✨ Funcionalidades
 
 #### 🛣️ Seguimiento del carril
-La imagen se analiza en ocho franjas horizontales, de la más cercana a la más lejana. En cada una se identifica la línea **azul**, a la izquierda, y la **roja**, a la derecha, para calcular el centro del carril. Cuando solo una de las líneas es visible, la posición de la otra se estima a partir del ancho del carril aprendido durante el recorrido. Este método permite seguir las curvas y descartar manchas de color que no corresponden a la pista, como manos o ropa.
+La parte inferior de la imagen, a partir del 40 % de su altura, se divide en ocho franjas horizontales. En cada una se identifica la línea **azul**, a la izquierda, y la **roja**, a la derecha, y se calcula el punto medio entre ambas; las franjas más cercanas al vehículo pesan más en el resultado. En las curvas, cuando ninguna franja muestra las dos líneas, el centro se estima a partir de la línea visible y del ancho del carril aprendido durante el recorrido.
 
 #### 🎯 Controlador PID
-A partir de la desviación del vehículo respecto al centro del carril y del ángulo de la curva que se aproxima, el controlador calcula la velocidad de cada rueda. Reduce la velocidad en las curvas cerradas y limita el giro máximo según las medidas reales del vehículo y de la pista, para evitar oscilaciones.
+Calcula la diferencia de velocidad entre las ruedas a partir del error de centrado, sobre una velocidad base de `60 %`:
 
-#### 🏷️ Reconocimiento de AprilTags
-Detecta marcadores de la familia `tag36h11` en toda la imagen. Cada identificador tiene un significado dentro de la pista:
+- **P** `Kp = 61` — Gira en proporción a lo descentrado que está el vehículo.
+- **I** `Ki = 12` — Corrige desvíos que se mantienen en el tiempo, como una rueda más fuerte que la otra. Su aporte está limitado al 25 % del giro (*anti-windup*).
+- **D** `Kd = 5` — Amortigua el zigzag.
 
-- `0` `1` — Estaciones de carga 1 y 2.
-- `2` `3` `4` `5` — Estaciones de descarga 1 a 4.
-- `6` — Descargas 3 y 4 hacia la izquierda.
-- `7` — Giro obligatorio a la izquierda.
-- `8` `9` `10` `11` — Ir a las descargas 1 a 4.
-- `12` `13` — Ir a las estaciones de carga 2 y 1.
+Si en una imagen no se encuentra el carril, repite la última corrección a media velocidad; si la pérdida se prolonga durante ocho imágenes, el vehículo se detiene.
 
-Al llegar a una estación, el vehículo puede detenerse durante un tiempo configurable. Al detectar el tag `6`, se prepara para girar a la izquierda en el siguiente cruce y retoma el carril nuevo al encontrarlo.
+#### 🏷️ Órdenes por AprilTag
+El vehículo lee sin detenerse los marcadores de la familia `tag36h11` que se muestran en las pantallas de la pista. Según si transporta carga o no, solo acepta las órdenes que corresponden a su situación:
+
+- **Sin carga** — `13` ir a carga 1 · `12` ir a carga 2
+- **Con carga** — `8` ir a descarga 1 · `9` ir a descarga 2 · `10` ir a descarga 3 · `11` ir a descarga 4
+
+Una orden se acepta si el marcador mide al menos 15 píxeles y se ve de forma continua durante 0.25 segundos, y se conserva hasta completar la entrega en la estación destino.
+
+#### ↩️ Cruces
+- **Tag 7 · siempre** — El vehículo sigue el carril mientras ve el marcador; al pasarlo, avanza recto hasta alcanzar la línea roja horizontal del cruce y luego la sigue en curva hacia la izquierda, sin detenerse, hasta encontrar de nuevo la línea azul y retomar el carril.
+- **Tag 6 · solo hacia las descargas 3 y 4** — Avanza hasta el final de la línea azul, gira 90° sobre su propio eje y busca el carril nuevo antes de devolver el control al PID.
+
+#### 🚧 Obstáculos
+La cámara y el sensor láser se complementan:
+
+- **Sensor láser** — Detiene el vehículo cuando mide `150 mm` o menos en dos lecturas seguidas, y le permite continuar cuando el obstáculo se aleja a más de `190 mm`. Se desactiva durante los cruces, porque el poste del marcador queda cerca, y descarta las lecturas con más de 1.5 s de antigüedad.
+- **Cámara** — Busca en una zona frente al vehículo objetos que contrasten con el piso, excluyendo las líneas del carril, y frena si un obstáculo cercano se confirma durante tres imágenes seguidas. Cubre lo que queda fuera del campo de visión de 27° del láser.
+
+#### 📡 Estaciones por infrarrojo
+Al detectar la luz de una estación, la ESP32-S3 detiene el vehículo y la Raspberry Pi 5 le indica cuántos pulsos enviar según el destino de la orden. Si la estación responde que no es el destino, el vehículo continúa; si responde que sí, espera hasta que termine la carga o descarga y cambia su estado entre *sin carga* y *con carga*. El protocolo completo se describe en el [Mapa de registros I²C](../Mapa_de_Registros_I2C.md).
 
 #### 🖥️ Interfaz web
-Disponible en el puerto `5000` de la Raspberry Pi 5. Muestra el video de la cámara con la información del sistema superpuesta (líneas detectadas, centro del carril, tags, velocidad de los motores y estado), y permite:
+Disponible en el puerto `5000` de la Raspberry Pi 5, accesible desde cualquier computador, teléfono o tableta conectado a la misma red. Muestra el video de la cámara con la información del sistema superpuesta: líneas detectadas, error de centrado, estado de la ESP32-S3, velocidad de los motores, distancia del láser, marcador leído, destino y estado del infrarrojo. Permite:
 
-- Mover el vehículo en modo manual con `W` `A` `S` `D`, frenar con `Espacio` y alternar el modo autónomo con `M`.
-- Ajustar en vivo los parámetros de navegación mediante deslizadores, guardarlos o restaurar los valores por defecto.
+- Mover el vehículo en modo manual con `W` `A` `S` `D` o las flechas, frenar con `Espacio` y activar el modo autónomo con `M`.
+- Simular las órdenes de los AprilTags y reiniciar la orden en curso.
+- Probar el giro de 90° con `G` para calibrarlo.
+- Ajustar en vivo 30 parámetros de navegación y guardarlos en la Raspberry Pi 5.
 
 #### 🛑 Seguridad
 - Si la interfaz web deja de comunicarse durante 5 segundos, el vehículo se detiene.
-- Si el carril se pierde durante varias imágenes seguidas, el vehículo frena.
-- Al cerrar el programa, los motores se detienen y el sistema de movimiento se apaga.
+- Si pierde el carril, frena.
+- Si la comunicación con una estación falla, el vehículo queda detenido y pasa a modo manual hasta que el operador lo reanude.
+- Al cerrar el programa, los motores se detienen y el infrarrojo se apaga.
 
 ---
 
 ### 🎚️ Parámetros calibrables
 
-Los parámetros se ajustan desde la interfaz web y se guardan en `calibracion_mavi.json`:
+Se ajustan desde el panel *Calibración* de la interfaz web y se guardan en `/home/mavi/calibracion_mavi.json`:
 
-- **Movimiento** — Velocidad de crucero, velocidad manual y balance entre motores.
-- **Controlador PID** — Ganancias `Kp`, `Ki` y `Kd`, anticipación de curva, freno en curvas y tope de giro.
-- **Visión** — Altura de la zona analizada, desplazamiento del centro y rango de detección del color rojo.
-- **AprilTags** — Parada en estaciones, distancia de parada y duración de la pausa.
-- **Cruce** — Distancia de preparación, espera antes del giro, tiempo máximo de giro y velocidad de la rueda interior.
+- **Movimiento** — Velocidad en recta y balance entre motores.
+- **Controlador PID** — Ganancias `Kp`, `Ki` y `Kd`.
+- **Visión** — Altura de la zona analizada y rangos de detección de los colores azul y rojo.
+- **AprilTags** — Tamaño mínimo para aceptar una orden o iniciar un cruce.
+- **Tag 7** — Altura de la línea roja para empezar a girar, avance extra, sensibilidad al rojo, fuerza y curva máxima del giro.
+- **Tag 6** — Avance antes del giro, velocidad y duración del giro de 90°, búsqueda del carril nuevo.
+- **Láser** — Activación y distancia de frenado.
+- **Obstáculos con cámara** — Activación, sensibilidad, área mínima, distancia de frenado y ancho de la zona vigilada.
 
 ---
 
@@ -87,25 +110,21 @@ Los parámetros se ajustan desde la interfaz web y se guardan en `calibracion_ma
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) **mavi_carril_tags.py**
 
-Programa principal. Está organizado en siete secciones: comunicación I²C con la ESP32-S3, parámetros calibrables, visión por computador, controlador PID, gestión de AprilTags y del cruce, servidor de la interfaz web y bucle principal. Se ejecuta en la Raspberry Pi 5.
-
-![JSON](https://img.shields.io/badge/JSON-000000?style=flat-square&logo=json&logoColor=white) **calibracion_mavi.json**
-
-Valores de calibración con los que opera el vehículo en la pista. El programa lo crea al presionar *Guardar* en la interfaz web y lo carga automáticamente al iniciar. Se visualiza directamente en GitHub.
+Programa principal (versión 25). Está organizado en doce secciones: comunicación I²C, parámetros, visión del carril, controlador PID, AprilTags y órdenes, enlace infrarrojo con las estaciones, cruces, obstáculos, máquina de estados principal, página web, dibujo sobre el video y bucle principal.
 
 ![TXT](https://img.shields.io/badge/TXT-6E7781?style=flat-square) **requirements.txt**
 
-Lista de las librerías de Python que requiere el programa: NumPy, OpenCV, smbus2, Flask y Picamera2. Se visualiza directamente en GitHub.
-
-![PNG](https://img.shields.io/badge/PNG-2EA44F?style=flat-square) **interfaz_web.png**
-
-Captura de la interfaz web durante la operación del vehículo. Se visualiza directamente en GitHub.
+Librerías de Python que requiere el programa: NumPy, OpenCV, smbus2, Flask y Picamera2. Se visualiza directamente en GitHub.
 
 ---
 
 ### 🚀 Ejecución
 
-**1.** Habilitar la comunicación I²C en la Raspberry Pi 5 desde `sudo raspi-config` → *Interface Options* → *I2C*.
+**1.** Habilitar la comunicación I²C en la Raspberry Pi 5 desde `sudo raspi-config` → *Interface Options* → *I2C*, y verificar que la ESP32-S3 aparece en la dirección `0x08`:
+
+```bash
+i2cdetect -y 1
+```
 
 **2.** Instalar las librerías:
 
@@ -121,7 +140,9 @@ python3 mavi_carril_tags.py
 
 **4.** Abrir la interfaz web desde un navegador conectado a la misma red: `http://<IP-de-la-Raspberry>:5000`
 
-La comunicación con la ESP32-S3 sigue el [Mapa de registros I²C](../Mapa_de_Registros_I2C.md).
+**Opciones adicionales:**
+- `--sin-ir` — Ejecuta el programa sin la comunicación con las estaciones.
+- `--diagnostico-ir` — Prueba la comunicación con la ESP32-S3 sin mover el vehículo.
 
 ---
 
