@@ -10,7 +10,7 @@
 
 Sistema electrónico de M.A.V.I., integrado en una placa de circuito impreso propia que concentra la distribución de potencia, el control de los motores y la conexión de los sensores del vehículo.
 
-<img src="05_Evidencia/NOMBRE_DE_LA_FOTO" width="70%">
+<img src="05_Evidencia/PCB.png" width="70%">
 
 <sub>PCB de M.A.V.I. fabricada y soldada</sub>
 
