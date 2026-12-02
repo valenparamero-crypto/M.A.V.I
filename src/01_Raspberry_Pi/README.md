@@ -93,7 +93,7 @@ Disponible en el puerto `5000` de la Raspberry Pi 5, accesible desde cualquier c
 
 ### 🎚️ Parámetros calibrables
 
-Se ajustan desde el panel *Calibración* de la interfaz web y se guardan en `/home/mavi/calibracion_mavi.json`:
+Se ajustan en vivo desde el panel *Calibración* de la interfaz web y se guardan en la Raspberry Pi 5:
 
 - **Movimiento** — Velocidad en recta y balance entre motores.
 - **Controlador PID** — Ganancias `Kp`, `Ki` y `Kd`.
@@ -108,7 +108,7 @@ Se ajustan desde el panel *Calibración* de la interfaz web y se guardan en `/ho
 
 ### 📄 Archivos
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) **mavi_carril_tags.py**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) **RASPBERRY_PI_5_MAVI_MAESTRO.py**
 
 Programa principal (versión 25). Está organizado en doce secciones: comunicación I²C, parámetros, visión del carril, controlador PID, AprilTags y órdenes, enlace infrarrojo con las estaciones, cruces, obstáculos, máquina de estados principal, página web, dibujo sobre el video y bucle principal.
 

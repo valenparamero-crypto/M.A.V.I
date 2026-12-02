@@ -92,7 +92,7 @@ Programa completo de la ESP32-S3, escrito en C++ con el entorno Arduino. Está o
 
 **2.** Instalar la librería **VL53L1X** de Pololu desde el gestor de librerías.
 
-**3.** Abrir `esp32_robot_i2c.ino` y seleccionar la placa **ESP32S3 Dev Module**.
+**3.** Abrir `ESP32_MAVI_ESCLAVO.ino` y seleccionar la placa **ESP32S3 Dev Module**.
 
 **4.** Conectar la ESP32-S3 al computador por el puerto USB COM y cargar el programa.
 
