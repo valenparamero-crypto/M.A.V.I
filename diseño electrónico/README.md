@@ -8,9 +8,9 @@
 ![JLCPCB](https://img.shields.io/badge/Fabricado%20en-JLCPCB-1F6FB2?style=for-the-badge)
 ![Estado](https://img.shields.io/badge/Estado-Finalizado-2EA44F?style=for-the-badge)
 
-Sistema electrónico de M.A.V.I., integrado en una placa de circuito impreso propia que concentra la distribución de potencia, el control de los motores y la conexión de todos los sensores del vehículo.
+Sistema electrónico de M.A.V.I., integrado en una placa de circuito impreso propia que concentra la distribución de potencia, el control de los motores y la conexión de los sensores del vehículo.
 
-<img src="05_Evidencias/pcb_montada_soldada.png" width="70%">
+<img src="05_Evidencia/NOMBRE_DE_LA_FOTO" width="70%">
 
 <sub>PCB de M.A.V.I. fabricada y soldada</sub>
 
@@ -20,23 +20,20 @@ Sistema electrónico de M.A.V.I., integrado en una placa de circuito impreso pro
 
 ### 🧠 Arquitectura
 
-El sistema trabaja en dos niveles. La **Raspberry Pi 5** procesa la imagen de la cámara, identifica la pista, los AprilTags y los obstáculos, y decide hacia dónde moverse. La **ESP32-S3** recibe esas órdenes, controla los motores y lee de forma continua los sensores del vehículo.
+El sistema trabaja en dos niveles. La **Raspberry Pi 5** procesa la imagen de la cámara, identifica la pista, los AprilTags y los obstáculos, y decide hacia dónde moverse. La **ESP32-S3** recibe esas órdenes, controla los motores, lee los sensores y se comunica con las estaciones por infrarrojo.
 
 ```mermaid
 flowchart LR
     CAM[📷 Cámara IMX219] -->|CSI| RPI[🍓 Raspberry Pi 5]
-    RPI <-->|I²C · GPIO 8 / 9| ESP[🧠 ESP32-S3]
+    RPI <-->|I²C · SDA 9 / SCL 8| ESP[🧠 ESP32-S3]
     ESP -->|PWM · GPIO 10–16| DRV[⚙️ Driver TB6612FNG]
     DRV --> MOT[🔄 Motores JGY-370]
     MOT -->|Encoders · GPIO 4, 5, 7, 17| ESP
-    BMI[🧭 BMI270] -->|SPI| ESP
     TOF[📏 VL53L1X] -->|I²C secundario · GPIO 40 / 41| ESP
-    HX[⚖️ HX711 + celda de carga] -->|GPIO 19 / 20| ESP
     IR[📡 Par infrarrojo] <-->|GPIO 1 / 2| ESP
-    FC[🛑 Final de carrera] -->|GPIO 48| ESP
 ```
 
-La asignación completa de pines se encuentra en la [Tabla de Conexiones](01_Diagramas_Conexion/Tabla_de_Conexiones.pdf).
+La asignación completa de pines se encuentra en la [Tabla de conexiones](01_Diagramas/Tabla_de_Conexiones.pdf).
 
 ---
 
@@ -50,15 +47,14 @@ flowchart LR
     DRV --> MOT[🔄 Motores]
     REG -->|5.1 V| RPI[🍓 Raspberry Pi 5]
     REG -->|5.1 V| ESP[🧠 ESP32-S3]
-    REG -->|5.1 V| FAN[🌀 Ventilador]
-    ESP -->|3.3 V| SEN[📟 Sensores]
+    ESP -->|3.3 V| SEN[📟 Sensores y encoders]
 ```
 
-El sistema maneja tres niveles de voltaje:
+El interruptor corta únicamente el positivo de la batería, y desde allí la energía se divide en dos ramas. La rama de potencia alimenta los motores a través del driver; la rama lógica pasa por el regulador XL4016, que entrega 5.1 V a las tarjetas de procesamiento. Separar ambas ramas evita que la Raspberry Pi 5 se reinicie por caídas de voltaje durante el arranque de los motores.
 
-- `7.4 V` — Potencia de los motores, entregada por la batería a través del driver.
-- `5.1 V` — Raspberry Pi 5, ESP32-S3, lógica del driver y ventilador, a partir del regulador XL4016.
-- `3.3 V` — Encoders, BMI270, VL53L1X, HX711 y receptor infrarrojo, desde la ESP32-S3.
+- `7.4 V` — Potencia de los motores.
+- `5.1 V` — Raspberry Pi 5, ESP32-S3 y lógica del driver.
+- `3.3 V` — Encoders, sensor láser y receptor infrarrojo, desde la ESP32-S3.
 
 ---
 
@@ -66,66 +62,66 @@ El sistema maneja tres niveles de voltaje:
 
 `2 capas` `1.6 mm` `99.45 × 118.35 mm` `Máscara negra` `Diseñada en Fusion 360` `Fabricada en JLCPCB`
 
-La PCB reemplaza el cableado en protoboard por conexiones fijas y ordenadas. Cada conector está identificado en la serigrafía de la placa:
+La PCB reemplaza el cableado en protoboard, cuyos falsos contactos llegaron a interrumpir la comunicación entre las tarjetas, por pistas y conectores fijos. Cada conector está identificado en la serigrafía de la placa:
 
 - `VOLTAJES` · `IN-5` · `IN-12` · `OUTPUT-12` — Entrada y distribución de potencia.
-- `ENCODER-1` · `ENCODER-2` — Encoders de los motores.
-- `BMI` · `VL53L1` — Giroscopio y sensor láser.
-- `GALGA` — Celda de carga, conectada al módulo HX711.
+- `ENCODER-1` · `ENCODER-2` — Motor y encoder derecho e izquierdo.
+- `VL53L1` — Sensor láser.
 - `TRASMISOR` · `X1` — Emisor y receptor infrarrojo.
 - `JP1` — Conector de 40 pines hacia la Raspberry Pi 5.
-- `S1` — Paro de emergencia.
+- `BMI` · `GALGA` · `S1` — Giroscopio, celda de carga y paro de emergencia, previstos para una versión futura.
 
 ---
 
 ### 🧩 Componentes
 
 #### 🧠 Procesamiento
-- **Raspberry Pi 5** `8 GB` — Visión artificial y toma de decisiones.
-- **ESP32-S3** `N16R8` — Control de motores y lectura de sensores.
+- **Raspberry Pi 5** `8 GB` — Visión artificial, toma de decisiones e interfaz web.
+- **ESP32-S3** `N16R8` — Control de motores, lectura de sensores y enlace infrarrojo.
 
 #### 🔋 Potencia
 - **Batería LiPo** `7.4 V · 5000 mAh` — Fuente de energía del sistema.
 - **Interruptor de llave** `ON / OFF` — Encendido general; la llave evita activaciones accidentales.
 - **Regulador XL4016** `7.4 V → 5.1 V` — Alimentación de la electrónica de control.
-- **Ventilador** `5 V` — Disipa el calor del regulador.
 
 #### ⚙️ Actuadores
-- **Driver TB6612FNG** `Puente H doble` — Controla velocidad y sentido de giro de los motores.
-- **Motorreductores JGY-370** `6 V · 100 RPM · x2` — Mueven las ruedas; sus encoders miden el giro de cada una.
+- **Driver TB6612FNG** `Puente H doble` — Controla velocidad y sentido de giro de los motores, con señales PWM de 20 kHz.
+- **Motorreductores JGY-370** `6 V · 30 RPM · x2` — Mueven las ruedas; sus encoders miden el giro de cada una.
 
 #### 📟 Sensores
 - **Cámara IMX219-160** `8 MP · 162°` — Captura la pista, los AprilTags y los obstáculos.
-- **Giroscopio BMI270** `SPI` — Mide giros y aceleraciones del vehículo.
-- **Sensor láser VL53L1X** `Hasta 4 m` — Mide la distancia a los obstáculos.
-- **Celda de carga + HX711** `3 kg · 24 bits` — Detecta si hay carga sobre la plataforma.
-- **Par infrarrojo** `Emisor + receptor` — Intercambio de señales con las estaciones.
-
-#### 🛑 Seguridad
-- **Final de carrera** `Parachoques` — Detiene los motores de inmediato ante un impacto.
+- **Sensor láser VL53L1X** `Hasta 4 m · 27°` — Mide la distancia a los obstáculos frente al vehículo.
+- **Par infrarrojo** `Emisor + receptor` — Intercambio de señales con las estaciones de carga y descarga.
 
 #### 🔌 Conexión y pasivos
-- **Borneras de tornillo** — Sujeción firme de los cables de potencia, la celda de carga y el transmisor.
+- **Borneras de tornillo** — Sujeción firme de los cables de potencia y del transmisor infrarrojo.
 - **Conectores tipo header** — Conexión de encoders, sensores y Raspberry Pi 5.
-- **Resistencia R1** `10 kΩ` — En serie con el emisor infrarrojo, limita su corriente.
-- **Resistencia R2** `10 kΩ` — Entre la señal del receptor infrarrojo y tierra, estabiliza la lectura.
-- **Trimmer** `Potenciómetro de ajuste` — Regula la corriente del emisor infrarrojo para ajustar la intensidad de la señal.
+- **Resistencia** `150 Ω` — En serie con el emisor infrarrojo, limita su corriente.
+- **Trimmer** `10 kΩ` — Entre la señal del receptor infrarrojo y tierra, ajusta su lectura.
 - **Cable plano con conector IDC** — Comunica la PCB con la Raspberry Pi 5.
 - **Cable de potencia de silicona** — Lleva la corriente de la batería al regulador y al driver.
+
+#### 🔜 Previstos para una versión futura
+La PCB conserva los conectores y la tabla de conexiones mantiene la asignación de pines de estos elementos, que no alcanzaron a integrarse:
+
+- **Giroscopio BMI270** `SPI` — Medición de giros y aceleraciones.
+- **Celda de carga 3 kg + HX711** — Medición de la carga transportada.
+- **Finales de carrera** `GPIO 48` — Paro de emergencia al presionar el parachoques.
+- **Ventilador** `5 V` — Refrigeración del regulador.
 
 ---
 
 ### 📂 Contenido de la carpeta
 
-📐 **[01_Diagramas_Conexion](01_Diagramas/)** — Árbol de conexiones y tabla de conexiones pin a pin.
+📐 **[01_Diagramas](01_Diagramas/)** — Árbol de conexiones y tabla de conexiones pin a pin.
 
 🔌 **[02_Esquematico](02_Esquematico/)** — Esquema eléctrico en Fusion 360, formato Eagle y PDF.
 
-🟩 **[03_Diseno_PCB](03_Diseno_PCB/)** — Diseño de la placa, modelo 3D e imágenes renderizadas.
+🟩 **[03_PCB](03_PCB/)** — Diseño de la placa, modelo 3D e imágenes renderizadas.
 
-🏭 **[04_Fabricacion](04_Fabricacion/)** — Archivos Gerber y lista de materiales (BOM).
+🏭 **[04_Fabricación](04_Fabricaci%C3%B3n/)** — Archivos Gerber y lista de materiales (BOM).
 
-📷 **[05_Evidencias](05_Evidencias/)** — Registro fotográfico de la placa fabricada.
+📷 **[05_Evidencia](05_Evidencia/)** — Registro fotográfico de la placa fabricada.
 
 ---
 
