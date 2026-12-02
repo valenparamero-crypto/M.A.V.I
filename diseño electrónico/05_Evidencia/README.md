@@ -18,7 +18,7 @@ Registro fotográfico del sistema electrónico de M.A.V.I., que documenta el res
 
 ![PNG](https://img.shields.io/badge/PNG-2EA44F?style=flat-square) **PCB.png**
 
-Fotografía de la PCB propia de M.A.V.I. ya fabricada y soldada. En ella se observan la ESP32-S3, el driver de motores TB6612FNG, el regulador, las borneras de potencia y los conectores de los encoders, el sensor láser, el par infrarrojo y la Raspberry Pi 5. También se ven los conectores del giroscopio y la celda de carga, previstos para una versión futura. Se visualiza directamente en GitHub.
+Fotografía de la PCB propia de M.A.V.I. ya fabricada y soldada. En ella se observan la ESP32-S3, el driver de motores TB6612FNG, las borneras de potencia y los conectores de los encoders, el sensor láser, el par infrarrojo y la Raspberry Pi 5. También se ven los conectores del giroscopio y la celda de carga, previstos para una versión futura. Se visualiza directamente en GitHub.
 
 ---
 
