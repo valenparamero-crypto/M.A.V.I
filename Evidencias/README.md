@@ -7,7 +7,7 @@
 
 Registro audiovisual de M.A.V.I. en operación sobre la pista compartida del laboratorio: navegación autónoma, cruces, detección de obstáculos y ciclo de carga y descarga con las estaciones.
 
-<img src="Fotos/Foto_01_Pista_Completa.jpg" width="85%">
+<img src="Foto_01_Pista_Completa.jpeg" width="85%">
 
 <sub>Pista de pruebas con el carril azul y rojo, las estaciones de carga y descarga y las pantallas con los marcadores de orden</sub>
 
@@ -58,9 +58,9 @@ Al presentarse un obstáculo al frente, el sensor VL53L1X detiene el vehículo a
 #### 🤖 El vehículo
 
 <p align="center">
-<img src="Fotos/Foto_02_Vista_Frontal.jpg" width="32%">
-<img src="Fotos/Foto_03_Vista_Diagonal.jpg" width="32%">
-<img src="Fotos/Foto_04_Vista_Trasera.jpg" width="32%">
+<img src="Foto_02_Vista_Frontal.jpeg" width="32%">
+<img src="Foto_03_Vista_Diagonal.jpeg" width="32%">
+<img src="Foto_04_Vista_Trasera.jpeg" width="32%">
 </p>
 
 - **Vista frontal** — Cámara IMX219 en su soporte ajustable y sensor láser VL53L1X centrado debajo de ella.
@@ -70,10 +70,10 @@ Al presentarse un obstáculo al frente, el sensor VL53L1X detiene el vehículo a
 #### 🏭 Ciclo de carga
 
 <p align="center">
-<img src="Fotos/Foto_05_Recibiendo_Carga_1.jpg" width="24%">
-<img src="Fotos/Foto_06_Carga_Recibida.jpg" width="24%">
-<img src="Fotos/Foto_07_Recibiendo_Carga_2.jpg" width="24%">
-<img src="Fotos/Foto_08_Saliendo_Con_Carga.jpg" width="24%">
+<img src="Foto_05_Recibiendo_Carga_1.jpeg" width="24%">
+<img src="Foto_06_Carga_Recibida.jpeg" width="24%">
+<img src="Foto_07_Recibiendo_Carga_1.jpeg" width="24%">
+<img src="Foto_08_Saliendo_Con_Carga_1.jpeg" width="24%">
 </p>
 
 - **Recibiendo la carga** — El vehículo permanece detenido mientras el brazo de la estación coloca la carga sobre su soporte, hasta recibir la señal de fin por infrarrojo.
@@ -84,5 +84,22 @@ Al presentarse un obstáculo al frente, el sensor VL53L1X detiene el vehículo a
 #### 🛣️ En recorrido
 
 <p align="center">
-<img src="Fotos/Foto_09_Transportando_Carga_1.jpg" width="40%">
-<img src="Fotos/Foto_10_Transportando_Carga_2.jpg" width="40%">
+<img src="Foto_09_Transportando_Carga_1.jpeg" width="40%">
+<img src="Foto_10_Transportando_Carga_2.jpeg" width="40%">
+</p>
+
+- **Transportando la carga** — El vehículo sigue el carril con las dos geometrías de carga del reto, en recta y en curva.
+
+#### 🖥️ Interfaz web
+
+<p align="center">
+<img src="Foto_11_Interfaz_Web.jpeg" width="50%">
+</p>
+
+- **Interfaz en operación** — Video procesado con las líneas detectadas, el error de centrado, el estado de la ESP32-S3, las RPM, la distancia del láser, el marcador leído y el destino; debajo, los botones de control y de órdenes simuladas.
+
+---
+
+<div align="center">
+<sub><a href="../README.md">⬅️ Volver al inicio</a></sub>
+</div>
