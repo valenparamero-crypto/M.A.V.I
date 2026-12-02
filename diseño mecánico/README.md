@@ -12,7 +12,7 @@ Diseño mecánico de M.A.V.I., modelado en Autodesk Fusion 360 y fabricado media
 
 <img src="../Evidencias/Foto_03_Vista_Diagonal.jpeg" width="60%">
 
-`250 × 220 × 126 mm` `≈ 2.05 kg` `2 pisos` `20 piezas` `PLA y resina tipo ABS` `2 ruedas Mecanum` `4 apoyos de balín`
+`250 × 220 × 150 mm` `≈ 2.05 kg` `2 pisos` `20 piezas` `PLA y resina tipo ABS` `2 ruedas Mecanum` `4 apoyos de balín`
 
 </div>
 
