@@ -151,6 +151,8 @@ Las fotografías del vehículo y la descripción de cada video se encuentran en 
 
 🎬 **[Evidencias](Evidencias/)** — Fotografías y videos del vehículo en operación.
 
+📺 **[aporte estaciones](aporte%20estaciones/)** — Pantallas dinámicas de AprilTags desarrolladas por el grupo para las estaciones de carga y descarga de la pista.
+
 ---
 
 ## 🛠️ Materiales y tecnologías
@@ -267,9 +269,9 @@ Integrar el paro de emergencia con los finales de carrera, la celda de carga y e
 ![CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware-CERN--OHL--S--2.0-1F6FB2?style=flat-square)
 ![CC BY-SA 4.0](https://img.shields.io/badge/Documentaci%C3%B3n-CC%20BY--SA%204.0-EF9421?style=flat-square)
 
-- **Software** (`src`) — Licencia MIT ([LICENSE](LICENSE)).
-- **Hardware** (`diseño mecánico` y `diseño electrónico`) — Licencia CERN-OHL-S-2.0 ([LICENSE-HARDWARE](LICENSE-HARDWARE)).
-- **Documentación** — Licencia CC BY-SA 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
+- **Software** (`src` y códigos de `aporte estaciones`) — [Licencia MIT](LICENSE).
+- **Hardware** (`diseño mecánico` y `diseño electrónico`) — [Licencia CERN-OHL-S-2.0](LICENSE-HARDWARE).
+- **Documentación** — [Licencia CC BY-SA 4.0](LICENSE-DOCS).
 
 <div align="center">
 <br>
