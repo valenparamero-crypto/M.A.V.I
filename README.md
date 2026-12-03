@@ -145,7 +145,7 @@ Las fotografías del vehículo y la descripción de cada video se encuentran en 
 
 ⚡ **[diseño electrónico](diseño%20electrónico/)** — Diagramas y tabla de conexiones, esquemático, diseño de la PCB, archivos de fabricación y fotografía de la placa.
 
-🔧 **[diseño mecánico](diseño%20mecánico/)** — Las 20 piezas del vehículo en planos, modelos de Fusion 360 y STEP, y archivos de impresión 3D.
+🔧 **[diseño mecánico](diseño%20mecánico/)** — Ensamble del vehículo y sus 20 piezas en planos, modelos de Fusion 360 y STEP, y archivos de impresión 3D.
 
 💻 **[src](src/)** — Programa de la Raspberry Pi 5, firmware de la ESP32-S3 y mapa de registros de la comunicación I²C.
 
@@ -230,7 +230,7 @@ El detalle de cada pieza se encuentra en [diseño mecánico](diseño%20mecánico
 ## 📊 Estado del proyecto
 
 🔧 **Diseño mecánico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)<br>
-20 piezas diseñadas, documentadas en planos e impresas.
+20 piezas diseñadas, documentadas en planos e impresas; ensamble completo del vehículo.
 
 ⚡ **Diseño electrónico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)<br>
 PCB diseñada, fabricada en JLCPCB, soldada y probada en el vehículo.
