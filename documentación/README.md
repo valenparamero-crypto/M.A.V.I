@@ -35,7 +35,7 @@ El desarrollo avanza en **cuatro fases**:
 
 📓 **[03_Bitacoras](03_Bitacoras/)** — Registro periódico de la planeación y la ejecución de las actividades del equipo.
 
-🎓 **[04_Documentos_Finales](04_Documentos_Finales/)** — Documentos de cierre del proyecto, como la presentación final.
+🎓 **[04_Documentos_Finales](04_Documentos_Finales/)** — Informe final, artículo en formato HardwareX (inglés y español), manual de usuario y presentación final.
 
 ---
 

@@ -33,6 +33,10 @@ Red de precedencias del proyecto, construida con el lenguaje Mermaid. Representa
 
 ---
 
+> 📌 La comparación entre esta planeación y la ejecución real del proyecto, con el análisis de las desviaciones, se encuentra en el [informe final](../04_Documentos_Finales/MAVI_INFORME_FINAL.pdf).
+
+---
+
 <div align="center">
 <sub><a href="../README.md">⬅️ Volver a Documentación</a></sub>
 </div>

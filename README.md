@@ -141,7 +141,7 @@ Las fotografías del vehículo y la descripción de cada video se encuentran en 
 
 ## 📂 Estructura del repositorio
 
-📄 **[documentación](documentación/)** — Acta de constitución, propuesta formal, cronograma, ruta crítica y bitácoras de planeación y ejecución.
+📄 **[documentación](documentación/)** — Acta de constitución, propuesta formal, cronograma, ruta crítica, bitácoras, informe final, artículo HardwareX, manual de usuario y presentación final.
 
 ⚡ **[diseño electrónico](diseño%20electrónico/)** — Diagramas y tabla de conexiones, esquemático, diseño de la PCB, archivos de fabricación y fotografía de la placa.
 
@@ -239,7 +239,7 @@ PCB diseñada, fabricada en JLCPCB, soldada y probada en el vehículo.
 Seguimiento del carril, controlador PID, órdenes por AprilTag, giros en los cruces, enlace infrarrojo, frenado por láser y cámara, e interfaz web en funcionamiento.
 
 📄 **Documentación** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)<br>
-Acta de constitución, propuesta formal, cronograma, ruta crítica, bitácoras e informe final.
+Acta de constitución, propuesta formal, cronograma, ruta crítica, bitácoras, informe final, artículo HardwareX, manual de usuario y presentación final.
 
 🔜 **Trabajo futuro**<br>
 Integrar el paro de emergencia con los finales de carrera, la celda de carga y el giroscopio BMI270, cuyas conexiones ya están previstas en la PCB.
