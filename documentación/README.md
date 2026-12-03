@@ -6,7 +6,7 @@
 ![CPM](https://img.shields.io/badge/Ruta%20cr%C3%ADtica-CPM-8250DF?style=for-the-badge)
 ![APA 7](https://img.shields.io/badge/Normas-APA%207-2EA44F?style=for-the-badge)
 
-Gestión del proyecto M.A.V.I.: documentos de formulación, planeación del tiempo y registro semanal del avance, elaborados bajo los lineamientos de la norma ISO 21500 para la dirección de proyectos.
+Gestión del proyecto M.A.V.I.: documentos de formulación, planeación del tiempo, registro del avance y documentos finales, elaborados bajo los lineamientos de la norma ISO 21500 para la dirección de proyectos.
 
 `57 actividades` `4 roles` `1.368 horas de trabajo` `17 hitos de entrega` `14 sep – 1 dic 2026`
 
@@ -33,7 +33,9 @@ El desarrollo avanza en **cuatro fases**:
 
 📅 **[02_Planeacion](02_Planeacion/)** — Diagrama de Gantt y ruta crítica (CPM): programación de actividades, carga de trabajo e hitos de entrega.
 
-📓 **[03_Bitacoras](03_Bitacoras/)** — Registro quincenal de la planeación y la ejecución de las actividades del equipo.
+📓 **[03_Bitacoras](03_Bitacoras/)** — Registro periódico de la planeación y la ejecución de las actividades del equipo.
+
+🎓 **[04_Documentos_Finales](04_Documentos_Finales/)** — Documentos de cierre del proyecto, como la presentación final.
 
 ---
 

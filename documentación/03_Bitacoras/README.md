@@ -46,6 +46,9 @@ Planeación y ejecución de las semanas 12 a 14.
 ![PDF](https://img.shields.io/badge/PDF-EC1C24?style=flat-square&logo=adobeacrobatreader&logoColor=white) **Bitacora_S15-S16-S17_Planeacion.pdf**
 Planeación de las actividades de las semanas 15 a 17.
 
+![PDF](https://img.shields.io/badge/PDF-EC1C24?style=flat-square&logo=adobeacrobatreader&logoColor=white) **Bitacora_S15-S16-S17_Planeacion_y_Ejecucion.pdf**
+Planeación y ejecución de las semanas 15 a 17, con las que cierra el registro del semestre.
+
 ---
 
 > 💡 Todas las bitácoras se visualizan directamente en GitHub.

@@ -145,7 +145,7 @@ Las fotografías del vehículo y la descripción de cada video se encuentran en 
 
 ⚡ **[diseño electrónico](diseño%20electrónico/)** — Diagramas y tabla de conexiones, esquemático, diseño de la PCB, archivos de fabricación y fotografía de la placa.
 
-🔧 **[diseño mecánico](diseño%20mecánico/)** — Ensamble del vehículo y sus 20 piezas en planos, modelos de Fusion 360 y STEP, y archivos de impresión 3D.
+🔧 **[diseño mecánico](diseño%20mecánico/)** — Las 20 piezas del vehículo en planos, modelos de Fusion 360 y STEP, y archivos de impresión 3D.
 
 💻 **[src](src/)** — Programa de la Raspberry Pi 5, firmware de la ESP32-S3 y mapa de registros de la comunicación I²C.
 
@@ -228,7 +228,7 @@ El detalle de cada pieza se encuentra en [diseño mecánico](diseño%20mecánico
 ## 📊 Estado del proyecto
 
 🔧 **Diseño mecánico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)<br>
-20 piezas diseñadas, documentadas en planos e impresas; ensamble completo del vehículo.
+20 piezas diseñadas, documentadas en planos e impresas.
 
 ⚡ **Diseño electrónico** ![Finalizado](https://img.shields.io/badge/-Finalizado-2EA44F?style=flat-square)<br>
 PCB diseñada, fabricada en JLCPCB, soldada y probada en el vehículo.
@@ -267,9 +267,9 @@ Integrar el paro de emergencia con los finales de carrera, la celda de carga y e
 ![CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware-CERN--OHL--S--2.0-1F6FB2?style=flat-square)
 ![CC BY-SA 4.0](https://img.shields.io/badge/Documentaci%C3%B3n-CC%20BY--SA%204.0-EF9421?style=flat-square)
 
-- **Software** (`src`) — Licencia MIT.
-- **Hardware** (`diseño mecánico` y `diseño electrónico`) — Licencia CERN-OHL-S-2.0.
-- **Documentación** — Licencia CC BY-SA 4.0.
+- **Software** (`src`) — Licencia MIT ([LICENSE](LICENSE)).
+- **Hardware** (`diseño mecánico` y `diseño electrónico`) — Licencia CERN-OHL-S-2.0 ([LICENSE-HARDWARE](LICENSE-HARDWARE)).
+- **Documentación** — Licencia CC BY-SA 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
 
 <div align="center">
 <br>

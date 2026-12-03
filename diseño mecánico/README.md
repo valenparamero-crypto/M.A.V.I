@@ -26,7 +26,7 @@ El vehículo se organiza en **dos pisos** unidos por columnas cilíndricas:
 - **Segundo piso** — Raspberry Pi 5, regulador de voltaje y PCB.
 - **Carcasa** — Cubre el conjunto, se abre mediante una tapa con bisagras y sostiene el soporte de carga, que deja la carga a la altura de trabajo del brazo de las estaciones. Al frente, el parachoques deja espacio para los finales de carrera del paro de emergencia.
 
-Las dimensiones cumplen las restricciones del reto: el vehículo queda 9.8 mm por debajo del ancho máximo (230 mm) y 23.7 mm por debajo de la altura máxima (150 mm).
+Las dimensiones cumplen las restricciones del reto: el vehículo queda 9.8 mm por debajo del ancho máximo (230 mm) y alcanza exactamente la altura máxima permitida (150 mm).
 
 La mayoría de las piezas se imprimieron en **PLA**. Los acoples de las ruedas y los soportes de los motores y de las ruedas locas se imprimieron en **resina tipo ABS**, que ofrece mayor precisión dimensional en piezas pequeñas sometidas a esfuerzo.
 
@@ -72,15 +72,14 @@ Cada pieza conserva el mismo número y nombre en todas las carpetas; solo cambia
 
 ### 📂 Contenido de la carpeta
 
-🤖 **[01_Ensamble](01_Ensamble/)** — Ensamble completo del vehículo con todas sus piezas.
 
-📐 **[02_Planos](02_Planos/)** — Planos de cada pieza con sus dimensiones, en PDF.
+📐 **[01_Planos](02_Planos/)** — Planos de cada pieza con sus dimensiones, en PDF.
 
-🟧 **[03_Modelos_Fusion](03_Modelos_Fusion/)** — Modelos editables en Autodesk Fusion 360.
+🟧 **[02_Modelos_Fusion](03_Modelos_Fusion/)** — Modelos editables en Autodesk Fusion 360.
 
-🔷 **[04_Modelos_STEP](04_Modelos_STEP/)** — Modelos en formato estándar de intercambio CAD.
+🔷 **[03_Modelos_STEP](04_Modelos_STEP/)** — Modelos en formato estándar de intercambio CAD.
 
-🖨️ **[05_Impresion_3D](05_Impresion_3D/)** — Archivos listos para imprimir.
+🖨️ **[04_Impresion_3D](05_Impresion_3D/)** — Archivos listos para imprimir.
 
 ---
 
