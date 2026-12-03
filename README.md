@@ -60,7 +60,7 @@ Desarrollar un vehículo guiado automáticamente (AGV) compacto, de tracción di
 
 | Característica | Valor |
 |:--|:--|
-| 📏 Dimensiones | `250 × 220 × 126 mm` |
+| 📏 Dimensiones | `250 × 220 × 150 mm` |
 | ⚖️ Peso | `≈ 2.05 kg` |
 | 📦 Carga nominal | `1 kg` |
 | 🛞 Tracción | `2 ruedas Mecanum + 4 apoyos de balín` |
