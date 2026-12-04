@@ -11,6 +11,7 @@
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
 ![Fusion 360](https://img.shields.io/badge/Fusion%20360-FF6A00?style=for-the-badge&logo=autodesk&logoColor=white)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24788892.svg)](https://doi.org/10.5281/zenodo.24788892)
 
 **Universidad Tecnológica de Pereira** · Facultad de Tecnología<br>
 Ingeniería Mecatrónica · Semestre Integrador 2026-2 · **Grupo 2**
